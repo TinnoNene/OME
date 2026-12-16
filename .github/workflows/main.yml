@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q -o OME_Android_GitHub_Build_READY.zip
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -28,7 +30,7 @@ jobs:
         run: |
           SETTINGS=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)
           if [ -z "$SETTINGS" ]; then
-            echo "No settings.gradle.kts found. Files in repo:"
+            echo "No settings.gradle.kts found. Files:"
             find . -not -path './.git/*' -maxdepth 3 | head -60
             exit 1
           fi
